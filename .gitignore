@@ -1,0 +1,22 @@
+# Secrets — ne JAMAIS publier
+.env
+
+# Photos et documents personnels du dossier (pas du code)
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.numbers
+*.docx
+*.xlsx
+.DS_Store
+.streamlit/
+
+# Le build de l'interface DOIT être publié (Render le sert tel quel)
+!estimation-web/dist/**
+
+# Dépendances et caches
+node_modules/
+__pycache__/
+*.pyc
+estimation-web/node_modules/

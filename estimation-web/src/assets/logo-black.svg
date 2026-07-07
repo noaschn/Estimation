@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <rect width="400" height="520" fill="white"/>
+
+  <!-- ══════════════════════════════ -->
+  <!-- ICÔNE CLÉ ARCHITECTURALE      -->
+  <!-- ══════════════════════════════ -->
+
+  <!-- Toit / fronton -->
+  <polygon points="200,42 168,72 232,72" fill="#0A0A0A"/>
+  <!-- Corniche toit -->
+  <rect x="163" y="70" width="74" height="5" rx="1" fill="#0A0A0A"/>
+
+  <!-- Colonne gauche -->
+  <rect x="170" y="75" width="9" height="52" fill="#0A0A0A"/>
+  <!-- Colonne centrale gauche -->
+  <rect x="192" y="75" width="7" height="52" fill="#0A0A0A"/>
+  <!-- Colonne centrale droite -->
+  <rect x="201" y="75" width="7" height="52" fill="#0A0A0A"/>
+  <!-- Colonne droite -->
+  <rect x="221" y="75" width="9" height="52" fill="#0A0A0A"/>
+
+  <!-- Arche gauche (entre col gauche et col centrale gauche) -->
+  <path d="M179,127 Q180.5,100 191,127" fill="#0A0A0A"/>
+  <!-- Arche droite (entre col centrale droite et col droite) -->
+  <path d="M208,127 Q219.5,100 230,127" fill="#0A0A0A"/>
+
+  <!-- Base architrave -->
+  <rect x="163" y="125" width="74" height="6" rx="1" fill="#0A0A0A"/>
+
+  <!-- Socle bas du pavillon -->
+  <rect x="172" y="131" width="56" height="8" rx="1" fill="#0A0A0A"/>
+
+  <!-- Jonction pavillon → tige (col de la clé) -->
+  <!-- Renflement décoratif haut -->
+  <ellipse cx="200" cy="145" rx="10" ry="7" fill="#0A0A0A"/>
+  <!-- Encoche fine -->
+  <rect x="196" y="150" width="8" height="4" fill="white"/>
+  <!-- Renflement bas -->
+  <ellipse cx="200" cy="157" rx="7" ry="5" fill="#0A0A0A"/>
+
+  <!-- TIGE principale -->
+  <rect x="196" y="160" width="8" height="140" fill="#0A0A0A"/>
+
+  <!-- Décor milieu tige - nœud 1 -->
+  <ellipse cx="200" cy="210" rx="6" ry="4" fill="#0A0A0A"/>
+  <rect x="194" y="206" width="12" height="8" fill="#0A0A0A"/>
+
+  <!-- Décor milieu tige - nœud 2 -->
+  <ellipse cx="200" cy="255" rx="5" ry="3" fill="#0A0A0A"/>
+  <rect x="195" y="252" width="10" height="6" fill="#0A0A0A"/>
+
+  <!-- PANNETON (dents de la clé) -->
+  <!-- Base panneton -->
+  <rect x="196" y="300" width="8" height="8" fill="#0A0A0A"/>
+  <!-- Dent longue gauche -->
+  <rect x="183" y="294" width="13" height="7" rx="1" fill="#0A0A0A"/>
+  <!-- Dent courte gauche -->
+  <rect x="188" y="308" width="8" height="5" rx="1" fill="#0A0A0A"/>
+  <!-- Base finale -->
+  <rect x="196" y="308" width="8" height="12" fill="#0A0A0A"/>
+  <!-- Pied de la clé -->
+  <rect x="183" y="318" width="21" height="6" rx="1" fill="#0A0A0A"/>
+
+  <!-- ══════════════════════════════ -->
+  <!-- TEXTE AZURKEYS                -->
+  <!-- ══════════════════════════════ -->
+  <text
+    x="200"
+    y="380"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="54"
+    font-weight="400"
+    letter-spacing="6"
+    text-anchor="middle"
+    fill="#0A0A0A">AZURKEYS</text>
+
+  <!-- ══════════════════════════════ -->
+  <!-- SÉPARATEUR DIAMANT            -->
+  <!-- ══════════════════════════════ -->
+  <!-- Ligne gauche -->
+  <line x1="88" y1="397" x2="188" y2="397" stroke="#0A0A0A" stroke-width="0.8"/>
+  <!-- Diamant central -->
+  <polygon points="200,391 206,397 200,403 194,397" fill="#0A0A0A"/>
+  <!-- Ligne droite -->
+  <line x1="212" y1="397" x2="312" y2="397" stroke="#0A0A0A" stroke-width="0.8"/>
+
+  <!-- ══════════════════════════════ -->
+  <!-- TEXTE PROPERTIES              -->
+  <!-- ══════════════════════════════ -->
+  <text
+    x="200"
+    y="425"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="14"
+    font-weight="300"
+    letter-spacing="8"
+    text-anchor="middle"
+    fill="#0A0A0A">PROPERTIES</text>
+
+</svg>

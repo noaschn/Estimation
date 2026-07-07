@@ -1,0 +1,16 @@
+# Configuration Render — détectée automatiquement lors de la création
+# du service ("Blueprint" ou "Web Service" classique).
+services:
+  - type: web
+    name: azurkeys-estimation
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn estimation_app:app --timeout 180 --workers 1
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false            # à saisir dans le tableau de bord Render
+      - key: APP_PASSWORD
+        sync: false            # mot de passe d'accès à l'outil
+      - key: RENDER
+        value: "1"

@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #FAFAF8;
+  color: #0A0A0A;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* ── Interaction de base (ui-ux-pro-max) ───────────────────────── */
+button {
+  cursor: pointer;
+  touch-action: manipulation;   /* supprime le délai 300ms mobile */
+  font-family: inherit;
+}
+/* Focus clavier visible partout — currentColor s'adapte fond noir/blanc */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.field-input:focus-visible {
+  outline: none;                /* le champ garde son style filet bas */
+  border-bottom-color: #0A0A0A;
+}
+::selection { background: #0A0A0A; color: #F5F5F0; }
+
+/* Transition d'entrée d'étape (200ms ease-out, annulée si reduced-motion) */
+.step-enter { animation: stepIn 200ms ease-out; }
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Respect de prefers-reduced-motion (accessibilité) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }
+
+/* Form field */
+.field-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #E0E0E0;
+  padding: 12px 0;   /* cible tactile ≥44px avec le label */
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  background: transparent;
+  outline: none;
+  color: #0A0A0A;
+  transition: border-color 0.2s;
+}
+.field-input:focus { border-bottom-color: #0A0A0A; }
+.field-input::placeholder { color: #BBB; }
+
+select.field-input { cursor: pointer; appearance: none; }
+
+/* Upload zone */
+.upload-zone {
+  border: 1.5px dashed #D0D0D0;
+  border-radius: 0;   /* monochrome éditorial : zéro radius */
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.upload-zone:hover { border-color: #0A0A0A; background: #FAFAF8; }
+
+/* Season card */
+.season-card { padding: 24px 20px; }
+
+/* Simulateur — sliders noir & blanc (feature A) */
+.sim-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #E0E0E0;
+  outline: none;
+  cursor: pointer;
+}
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #0A0A0A;
+  border: 2px solid #F5F5F0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0A0A0A;
+  cursor: grab;
+}
+.sim-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #0A0A0A;
+  border: 2px solid #F5F5F0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0A0A0A;
+  cursor: grab;
+}
+
+/* Carte comparables (feature E) — fond gris, charte N&B */
+.comparables-map .leaflet-tile-pane { filter: grayscale(1) contrast(1.02); }
+.map-pin { border-radius: 50%; }
+.map-pin-red {
+  width: 14px; height: 14px; background: #C0392B;
+  border: 2px solid white; box-shadow: 0 0 0 2px #C0392B;
+}
+.map-pin-black {
+  width: 10px; height: 10px; background: #0A0A0A;
+  border: 1.5px solid white; box-shadow: 0 0 0 1px #0A0A0A;
+}
+.leaflet-popup-content { font-family: 'Inter', sans-serif; font-size: 12px; }
+
+/* ── MOTEUR DE PAGINATION PDF ──────────────────────────────────────
+   La pagination est DÉCIDÉE par le moteur JS (lib/paginate.ts) : il mesure
+   chaque bloc logique et calcule le plan de pages optimal. Le CSS ci-dessous
+   ne fait qu'EXÉCUTER ces décisions — aucune heuristique de coupe ici.
+   Le rapport fait exactement 210mm de large à l'écran : ce qui est mesuré
+   est ce qui s'imprime (WYSIWYG), mêmes polices, mêmes tailles. */
+
+/* Cale d'ancrage du pied (hauteur posée par le moteur) : print uniquement */
+.print-spacer { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Fond beige continu sur toute la feuille, aucun étirement artificiel */
+  html, body {
+    background: #F5F5F0 !important;
+    margin: 0;
+    padding: 0;
+  }
+  .report-outer { min-height: 0 !important; }
+  .report-wrapper {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  /* Couverture = page 1 exactement, mise en page absolue (fiable sur tous
+     les moteurs : rien ne peut déborder sur la page 2) */
+  .report-cover {
+    height: 296mm !important;
+    min-height: 0 !important;
+    position: relative !important;
+    display: block !important;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .cover-head { position: absolute !important; top: 0; left: 0; right: 0; }
+  .cover-main {
+    position: absolute !important;
+    top: 50%; left: 0; right: 0;
+    transform: translateY(-50%);
+  }
+  .cover-foot { position: absolute !important; bottom: 0; left: 0; right: 0; margin-top: 0 !important; }
+
+  /* ── Exécution des décisions du moteur ── */
+  /* Chaque bloc logique est insécable : jamais coupé en plein milieu */
+  [data-pdf-block] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+  /* Bloc désigné par le moteur pour ouvrir une page. Sa marge haute
+     imprimée (--pdf-mt) = compensation de section pour les sous-blocs
+     + justification verticale calculée (équilibre de la page). */
+  .pdf-page-start {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  /* Justification verticale (tous blocs ouvrant une page, y compris la
+     première page de contenu après la couverture). Le pied garde sa marge
+     propre : sa position est gérée par la cale. */
+  [data-pdf-block]:not(.report-foot) { margin-top: var(--pdf-mt, 0px) !important; }
+  /* Cale du pied : le pied finit toujours exactement à la marge basse */
+  .print-spacer { display: block; }
+
+  /* Tableau plus haut qu'une page (cas extrême) : en-tête répété,
+     aucune ligne coupée */
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Rien ne déborde du cadre A4 ; carte sans contrôles ni attribution */
+  img, svg { max-width: 100%; }
+  .leaflet-control-container, .leaflet-control { display: none !important; }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* Pitch 1 page (feature B) : exactement une page A4 — en mm, jamais en vh */
+  .pitch-page {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: 296mm !important;
+    margin: 0 !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,8 @@
+flask
+reportlab
+openai
+pillow
+pymupdf
+pdfplumber
+pypdf
+gunicorn

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azurkeys Properties</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0A0A0A;
+      color: #F5F5F0;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 64px;
+    }
+
+    .logo-wrap { margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; }
+    .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 7px; text-transform: uppercase; color: #F5F5F0; margin-top: 14px; }
+    .logo-sub { font-size: 9px; font-weight: 300; letter-spacing: 5px; text-transform: uppercase; color: #666; margin-top: 4px; }
+
+    .sep { display: flex; align-items: center; gap: 10px; margin: 20px 0; width: 260px; }
+    .sep-line { flex: 1; height: 1px; background: #222; }
+    .sep-diamond { width: 6px; height: 6px; background: #F5F5F0; transform: rotate(45deg); flex-shrink: 0; }
+
+    .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: #666; text-align: center; margin-bottom: 32px; max-width: 290px; line-height: 1.7; }
+
+    .links { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 380px; }
+
+    .link-btn {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 22px;
+      text-decoration: none;
+      border: 1px solid #1e1e1e;
+      background: #111;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-btn::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: #F5F5F0;
+      transform: scaleY(0);
+      transition: transform 0.2s;
+      transform-origin: bottom;
+    }
+    .link-btn:hover { background: #181818; border-color: #444; }
+    .link-btn:hover::before { transform: scaleY(1); }
+
+    .link-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .link-icon svg { width: 18px; height: 18px; }
+    .link-text { flex: 1; }
+    .link-label { font-size: 8px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: #666; display: block; margin-bottom: 3px; }
+    .link-value { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #F5F5F0; }
+    .link-arrow { color: #444; font-size: 16px; transition: color 0.2s, transform 0.2s; }
+    .link-btn:hover .link-arrow { color: #F5F5F0; transform: translateX(3px); }
+
+    .infos { margin-top: 32px; width: 100%; max-width: 380px; border: 1px solid #1a1a1a; padding: 22px; background: #0d0d0d; }
+    .infos-title { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: #555; margin-bottom: 16px; }
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #161616; }
+    .info-row:last-child { border-bottom: none; }
+    .info-key { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #555; }
+    .info-val { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: #F5F5F0; text-align: right; }
+
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; width: 100%; max-width: 380px; }
+    .service-tag { border: 1px solid #1e1e1e; padding: 10px 12px; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #555; text-align: center; }
+
+    .footer { margin-top: 48px; text-align: center; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #2a2a2a; }
+    .footer-copy { font-size: 8px; color: #222; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="logo-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 310" width="64" height="99">
+      <polygon points="100,8 76,30 124,30" fill="#F5F5F0"/>
+      <rect x="72" y="28" width="56" height="4" rx="1" fill="#F5F5F0"/>
+      <rect x="76" y="32" width="7" height="36" fill="#F5F5F0"/>
+      <rect x="93" y="32" width="5" height="36" fill="#F5F5F0"/>
+      <rect x="102" y="32" width="5" height="36" fill="#F5F5F0"/>
+      <rect x="117" y="32" width="7" height="36" fill="#F5F5F0"/>
+      <path d="M83,68 Q84,52 98,68" fill="#F5F5F0"/>
+      <path d="M107,68 Q121,52 124,68" fill="#F5F5F0"/>
+      <rect x="72" y="66" width="56" height="5" rx="1" fill="#F5F5F0"/>
+      <rect x="78" y="71" width="44" height="6" rx="1" fill="#F5F5F0"/>
+      <ellipse cx="100" cy="82" rx="8" ry="5" fill="#F5F5F0"/>
+      <rect x="97" y="85" width="6" height="3" fill="#0A0A0A"/>
+      <ellipse cx="100" cy="90" rx="5" ry="4" fill="#F5F5F0"/>
+      <rect x="97" y="93" width="6" height="95" fill="#F5F5F0"/>
+      <rect x="94" y="125" width="12" height="6" fill="#F5F5F0"/>
+      <rect x="95" y="155" width="10" height="5" fill="#F5F5F0"/>
+      <rect x="97" y="188" width="6" height="6" fill="#F5F5F0"/>
+      <rect x="85" y="183" width="12" height="5" rx="1" fill="#F5F5F0"/>
+      <rect x="90" y="194" width="7" height="4" rx="1" fill="#F5F5F0"/>
+      <rect x="97" y="194" width="6" height="9" fill="#F5F5F0"/>
+      <rect x="85" y="201" width="18" height="5" rx="1" fill="#F5F5F0"/>
+    </svg>
+    <div class="logo-name">Azurkeys</div>
+    <div class="logo-sub">Properties</div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-diamond"></div><div class="sep-line"></div></div>
+
+  <p class="tagline">"Votre propriété mérite le meilleur."</p>
+
+  <div class="links">
+
+    <a href="https://azurkeysconciergerie.fr" target="_blank" class="link-btn">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Site officiel</span>
+        <span class="link-value">azurkeysconciergerie.fr</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://instagram.com/azurkeys.conciergerie" target="_blank" class="link-btn">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="#F5F5F0" stroke="none"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Instagram</span>
+        <span class="link-value">@azurkeys.conciergerie</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://wa.me/33603709777" target="_blank" class="link-btn">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round">
+          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">WhatsApp</span>
+        <span class="link-value">06 03 70 97 77</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://airbnb.fr/p/azurkeys" target="_blank" class="link-btn">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8 8 5 11.5 5 14.5a7 7 0 0014 0C19 11.5 16 8 12 2z"/>
+          <path d="M12 14.5c0 1.5-1 2.5-2 2.5"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Airbnb</span>
+        <span class="link-value">Voir nos annonces</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="mailto:clesdazur.conciergerie@gmail.com" class="link-btn">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Email</span>
+        <span class="link-value">clesdazur.conciergerie@gmail.com</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="infos">
+    <div class="infos-title">À propos</div>
+    <div class="info-row"><span class="info-key">Fondée</span><span class="info-val">2024</span></div>
+    <div class="info-row"><span class="info-key">Zone</span><span class="info-val">Côte d'Azur</span></div>
+    <div class="info-row"><span class="info-key">Spécialité</span><span class="info-val">Location courte durée</span></div>
+    <div class="info-row"><span class="info-key">Disponibilité</span><span class="info-val">7j/7 · 24h/24</span></div>
+    <div class="info-row"><span class="info-key">Plateformes</span><span class="info-val">Airbnb · Booking · VRBO</span></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-tag">Gestion locative</div>
+    <div class="service-tag">Check-in / Check-out</div>
+    <div class="service-tag">Ménage premium</div>
+    <div class="service-tag">Conciergerie 24/7</div>
+    <div class="service-tag">Optimisation revenus</div>
+    <div class="service-tag">Maintenance</div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">Azurkeys Properties</div>
+    <div class="footer-copy">© 2024 · Conciergerie Privée · Côte d'Azur</div>
+  </div>
+
+</body>
+</html>
